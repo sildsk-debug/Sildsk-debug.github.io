@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Suivi de mensurations fitness : poids, poitrine, bras, cuisses… Stocké localement, 100% hors ligne.">
-  <meta name="theme-color" content="#070b0f">
+  <meta name="theme-color" content="#090d12">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,117 +21,236 @@
 
 <body>
 
-  <div class="header">
-    <div class="header-top">
-      <div class="logo" aria-hidden="true">FT</div>
-      <div>
-        <h1>FitTracker</h1>
-        <div class="subtitle" id="subtitle">0 entrée · stockage local</div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-8 4 16 3-8h4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>FitTracker</h1>
+          <div class="subtitle" id="subtitle">0 entrée · hors ligne</div>
+        </div>
       </div>
+
+      <nav class="tabs" id="top-tabs" role="tablist" aria-label="Navigation principale">
+        <button type="button" class="tab-btn active" id="tab-top-0" data-tab="0" role="tab" aria-selected="true" aria-controls="panel-0" tabindex="0">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Saisir</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-top-1" data-tab="1" role="tab" aria-selected="false" aria-controls="panel-1" tabindex="-1">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Graphiques</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-top-2" data-tab="2" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+          <span>Objectifs</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-top-3" data-tab="3" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Historique</span>
+        </button>
+      </nav>
     </div>
-    <div class="tabs" id="top-tabs" role="tablist" aria-label="Navigation">
-      <button type="button" class="tab-btn active" id="tab-top-0" data-tab="0" role="tab" aria-selected="true" aria-controls="panel-0" tabindex="0" onclick="switchTab(0)">📋 Saisir</button>
-      <button type="button" class="tab-btn" id="tab-top-1" data-tab="1" role="tab" aria-selected="false" aria-controls="panel-1" tabindex="-1" onclick="switchTab(1)">📊 Graphiques</button>
-      <button type="button" class="tab-btn" id="tab-top-2" data-tab="2" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1" onclick="switchTab(2)">🎯 Objectifs</button>
-      <button type="button" class="tab-btn" id="tab-top-3" data-tab="3" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1" onclick="switchTab(3)">📅 Historique</button>
-    </div>
-  </div>
+  </header>
 
   <main class="main">
 
     <!-- TAB 0: SAISIR -->
     <section class="panel active" id="panel-0" role="tabpanel" aria-labelledby="tab-top-0">
-      <div class="form-row">
-        <div class="form-group" style="flex:1;min-width:130px">
-          <label for="input-date">Date</label>
-          <input type="date" id="input-date">
+
+      <div class="edit-banner" id="edit-banner" hidden>
+        <div class="edit-banner-info">
+          <span class="status-dot blue"></span>
+          <span>Modification du relevé du <strong id="edit-banner-date"></strong></span>
         </div>
-        <div class="form-group" style="flex:2;min-width:180px">
-          <label for="input-note">Note (optionnel)</label>
-          <input type="text" id="input-note" maxlength="200" placeholder="Ex: Prise de masse semaine 3…">
+        <button type="button" class="btn-link" id="btn-cancel-edit-top">Annuler</button>
+      </div>
+
+      <div class="card meta-card">
+        <div class="form-row">
+          <div class="form-group date-group">
+            <label for="input-date">Date du relevé</label>
+            <input type="date" id="input-date">
+          </div>
+          <div class="form-group note-group">
+            <label for="input-note">Note <span class="opt">(optionnel)</span></label>
+            <input type="text" id="input-note" maxlength="200" placeholder="Ex : Prise de masse semaine 3, à jeun…">
+          </div>
         </div>
       </div>
+
       <div id="day-summary"></div>
-      <div class="quickbar">
-        <button type="button" class="btn-sm btn-ghost" onclick="repopulateLast()">↩️ Reprendre la dernière</button>
+
+      <div class="section-toolbar">
+        <span class="toolbar-label">Mensurations</span>
+        <button type="button" class="btn-ghost-sm" id="btn-repopulate">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reprendre la dernière</span>
+        </button>
       </div>
+
       <div id="grid-saisir"></div>
-      <button type="button" class="btn-primary" id="btn-save" onclick="saveEntry()">💾 Enregistrer cette entrée</button>
-      <button type="button" class="btn-sm btn-cancel-edit" id="btn-cancel-edit" onclick="cancelEdit()" style="display:none">✕ Annuler l'édition</button>
+
+      <div class="sticky-action-bar" id="save-bar">
+        <div class="sticky-action-inner">
+          <button type="button" class="btn-secondary" id="btn-cancel-edit" hidden>Annuler</button>
+          <button type="button" class="btn-primary" id="btn-save">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+            <span id="btn-save-label">Enregistrer le relevé</span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 1: GRAPHIQUES -->
-    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-top-1">
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-top-1" aria-hidden="true">
       <div class="chips" id="chips-metrics" role="group" aria-label="Choisir une métrique"></div>
-      <div class="pills" id="stat-pills"></div>
-      <div class="chart-box" id="chart-box">
-        <div class="chart-title" id="chart-title"></div>
-        <div class="chart-wrap"><canvas id="myChart" role="img" aria-label="Courbe d'évolution de la métrique sélectionnée"></canvas></div>
-      </div>
-      <div class="empty" id="chart-empty" style="display:none">
-        <div class="empty-icon">📈</div>
-        <p id="chart-empty-msg">Aucune donnée pour cette métrique</p>
-        <button type="button" class="btn-sm btn-ghost" onclick="switchTab(0)">📋 Saisir une mesure</button>
-      </div>
-    </section>
 
-    <!-- TAB 2: OBJECTIFS -->
-    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-top-2">
-      <p class="hint">
-        Définis tes objectifs — ils apparaîtront dans les graphiques pour visualiser ta progression.
-      </p>
-      <div id="grid-goals"></div>
-      <button type="button" class="btn-goal" id="btn-save-goals" onclick="saveGoals()">🎯 Sauvegarder les objectifs</button>
+      <div class="kpi-grid" id="stat-pills"></div>
 
-      <div class="export-box" style="margin-top:24px">
-        <div class="export-title">🔔 Rappel</div>
-        <p class="hint" style="margin-bottom:12px">Reçois une notification pour ne pas oublier ta mesure.</p>
-        <div class="form-row" style="align-items:flex-end;margin-bottom:0">
-          <div class="form-group" style="flex:0 1 130px">
-            <label for="reminder-time">Heure</label>
-            <input type="time" id="reminder-time" value="08:00">
+      <div class="card chart-box" id="chart-box">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title" id="chart-title"></h2>
+            <p class="chart-sub" id="chart-sub"></p>
           </div>
-          <div class="form-group" style="flex:1;min-width:150px">
-            <label for="reminder-freq">Fréquence</label>
-            <select id="reminder-freq">
-              <option value="daily">Tous les jours</option>
-              <option value="weekly">Chaque semaine</option>
-              <option value="monthly">Chaque mois</option>
-            </select>
+          <div class="segmented" id="range-filter" role="group" aria-label="Période affichée">
+            <button type="button" class="seg-btn" data-range="30">1M</button>
+            <button type="button" class="seg-btn" data-range="90">3M</button>
+            <button type="button" class="seg-btn" data-range="180">6M</button>
+            <button type="button" class="seg-btn" data-range="365">1A</button>
+            <button type="button" class="seg-btn active" data-range="all">Tout</button>
           </div>
-          <div class="export-btns" style="padding-bottom:3px">
-            <button type="button" class="btn-sm btn-export" id="btn-reminder-on" onclick="enableReminder()">Activer</button>
-            <button type="button" class="btn-sm btn-cancel" id="btn-reminder-off" onclick="disableReminder()" style="display:none">Désactiver</button>
-          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="myChart" role="img" aria-label="Courbe d'évolution de la métrique sélectionnée"></canvas>
         </div>
       </div>
 
-      <div class="export-box">
-        <div class="export-title">📤 Export / Import</div>
-        <div class="export-btns">
-          <button type="button" class="btn-sm btn-export" onclick="exportJSON()">⬇️ Exporter JSON</button>
-          <label class="btn-sm btn-import file-label" for="import-file">⬆️ Importer JSON</label>
-          <input type="file" id="import-file" class="sr-only" accept=".json,application/json" onchange="importJSON(event)">
-          <button type="button" class="btn-sm btn-csv" onclick="exportCSV()">📊 Exporter CSV</button>
+      <div class="card empty" id="chart-empty" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </div>
+        <p class="empty-title" id="chart-empty-msg">Aucune donnée pour cette métrique</p>
+        <p class="empty-desc">Ajoute au moins deux relevés pour visualiser la courbe d'évolution.</p>
+        <button type="button" class="btn-secondary" id="btn-empty-add">Saisir une mesure</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: OBJECTIFS & RÉGLAGES -->
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-top-2" aria-hidden="true">
+      <div class="page-head">
+        <h2>Objectifs cibles</h2>
+        <p class="hint">Définis tes valeurs cibles : elles s'afficheront en ligne de référence sur tes graphiques et dans ta synthèse.</p>
+      </div>
+
+      <div id="grid-goals"></div>
+
+      <button type="button" class="btn-goal" id="btn-save-goals">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m15 9 4-4"/></svg>
+        <span>Sauvegarder les objectifs</span>
+      </button>
+
+      <div class="settings-divider">
+        <span>Préférences &amp; données</span>
+      </div>
+
+      <div class="settings-grid">
+        <div class="card setting-card">
+          <div class="setting-head">
+            <div class="setting-title-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <h3>Rappel de mesure</h3>
+            </div>
+            <span class="badge-pill" id="reminder-status">Inactif</span>
+          </div>
+          <p class="hint compact">Reçois une notification locale pour garder un suivi régulier.</p>
+
+          <div class="form-row setting-controls">
+            <div class="form-group">
+              <label for="reminder-time">Heure</label>
+              <input type="time" id="reminder-time" value="08:00">
+            </div>
+            <div class="form-group">
+              <label for="reminder-freq">Fréquence</label>
+              <select id="reminder-freq">
+                <option value="daily">Tous les jours</option>
+                <option value="weekly">Chaque semaine</option>
+                <option value="monthly">Chaque mois</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-actions">
+            <button type="button" class="btn-secondary accent" id="btn-reminder-on">Activer le rappel</button>
+            <button type="button" class="btn-secondary danger" id="btn-reminder-off" hidden>Désactiver</button>
+          </div>
+        </div>
+
+        <div class="card setting-card">
+          <div class="setting-head">
+            <div class="setting-title-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+              <h3>Sauvegarde locale</h3>
+            </div>
+          </div>
+          <p class="hint compact">Tes données restent uniquement sur cet appareil. Exporte régulièrement une copie.</p>
+
+          <div class="export-btns">
+            <button type="button" class="btn-secondary accent" id="btn-export-json">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Exporter JSON</span>
+            </button>
+            <label class="btn-secondary file-label" for="import-file" tabindex="0">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Importer JSON</span>
+            </label>
+            <input type="file" id="import-file" class="sr-only" accept=".json,application/json">
+            <button type="button" class="btn-secondary" id="btn-export-csv">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+              <span>Exporter CSV</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- TAB 3: HISTORIQUE -->
-    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-top-3">
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-top-3" aria-hidden="true">
       <div class="history-tools">
-        <input type="search" id="history-search" class="search-input" placeholder="Rechercher une date ou une note…" aria-label="Rechercher dans l'historique">
+        <div class="search-wrap">
+          <svg class="ico search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="history-search" class="search-input" placeholder="Rechercher une date ou une note…" aria-label="Rechercher dans l'historique">
+          <button type="button" class="search-clear" id="btn-clear-search" aria-label="Effacer la recherche" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
         <span class="history-count" id="history-count" aria-live="polite"></span>
       </div>
       <div id="history-list"></div>
     </section>
   </main>
 
-  <nav class="tabbar" role="tablist" aria-label="Navigation principale">
-    <button type="button" class="tab-btn active" id="tab-bottom-0" data-tab="0" role="tab" aria-selected="true" aria-controls="panel-0" tabindex="0"><span class="tbi">📋</span><span class="tbl">Saisir</span></button>
-    <button type="button" class="tab-btn" id="tab-bottom-1" data-tab="1" role="tab" aria-selected="false" aria-controls="panel-1" tabindex="-1"><span class="tbi">📊</span><span class="tbl">Graphiques</span></button>
-    <button type="button" class="tab-btn" id="tab-bottom-2" data-tab="2" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1"><span class="tbi">🎯</span><span class="tbl">Objectifs</span></button>
-    <button type="button" class="tab-btn" id="tab-bottom-3" data-tab="3" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1"><span class="tbi">📅</span><span class="tbl">Historique</span></button>
+  <nav class="tabbar" id="bottom-tabbar" role="tablist" aria-label="Navigation mobile">
+    <button type="button" class="tab-btn active" id="tab-bottom-0" data-tab="0" role="tab" aria-selected="true" aria-controls="panel-0" tabindex="0">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Saisir</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-bottom-1" data-tab="1" role="tab" aria-selected="false" aria-controls="panel-1" tabindex="-1">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      <span>Graphiques</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-bottom-2" data-tab="2" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+      <span>Objectifs</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-bottom-3" data-tab="3" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>Historique</span>
+    </button>
   </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -140,8 +259,8 @@
     <h2 id="confirm-title">Confirmation</h2>
     <p id="confirm-msg"></p>
     <div class="dialog-actions">
-      <button type="button" class="btn-sm btn-cancel" id="dialog-cancel">Annuler</button>
-      <button type="button" class="btn-sm btn-confirm" id="dialog-ok">Confirmer</button>
+      <button type="button" class="btn-secondary" id="dialog-cancel">Annuler</button>
+      <button type="button" class="btn-confirm" id="dialog-ok">Confirmer</button>
     </div>
   </dialog>
 

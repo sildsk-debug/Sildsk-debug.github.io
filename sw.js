@@ -1,4 +1,4 @@
-const CACHE = 'fittracker-v6';
+const CACHE = 'fittracker-v7';
 
 const REMINDER_OFFSET_DAYS = { daily: 1, weekly: 7, monthly: 30 };
 let reminderTimer = null;
